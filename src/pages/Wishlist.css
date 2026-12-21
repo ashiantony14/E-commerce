@@ -1,0 +1,8 @@
+.wishlist { padding: 40px clamp(16px, 4vw, 68px); font-family: "DM Sans", sans-serif; color: #262822; }
+.wishlist h1 { font-family: "Playfair Display", serif; font-weight: 400; }
+.wishlist-grid { list-style: none; padding: 0; display: grid; gap: 32px; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+.wishlist-grid img { width: 100%; aspect-ratio: 6 / 5; object-fit: cover; }
+.wishlist-grid h2 { font: 400 22px "Playfair Display", serif; }
+.wishlist-grid a { color: inherit; text-decoration: none; }
+.wishlist-grid button { display: block; width: 100%; margin-top: 8px; padding: 11px; border: 1px solid #dedcd3; border-radius: 999px; background: none; font: inherit; cursor: pointer; }
+.wishlist-grid .wishlist-add { background: #3a4030; color: #fff; }

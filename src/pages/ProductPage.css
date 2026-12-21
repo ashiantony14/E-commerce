@@ -1,0 +1,117 @@
+.product {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 48px 80px;
+}
+
+.product__back {
+  display: inline-block;
+  margin-bottom: 32px;
+  font-weight: 500;
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+}
+
+.product__back:focus-visible {
+  outline: 2px solid var(--forest);
+  outline-offset: 4px;
+}
+
+.product__missing {
+  color: var(--muted);
+}
+
+.product__layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 56px;
+  align-items: start;
+}
+
+.product__media {
+  position: relative;
+  background: var(--tan);
+}
+
+.product__media img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.product__badge {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  background: var(--bg);
+  padding: 10px 14px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.product__category {
+  color: var(--muted);
+  font-size: 17px;
+  margin-bottom: 12px;
+}
+
+.product__name {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(28px, 3.4vw, 42px);
+  line-height: 1.2;
+  margin-bottom: 20px;
+}
+
+.product__price {
+  font-weight: 700;
+  font-size: 24px;
+  margin-bottom: 12px;
+}
+
+.product__variant {
+  color: var(--muted);
+  font-size: 17px;
+  margin-bottom: 8px;
+}
+
+.product__cta {
+  margin-top: 28px;
+  padding: 16px 36px;
+  border: 1px solid var(--forest);
+  border-radius: 999px;
+  background: var(--forest);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.product__cta:hover {
+  background: transparent;
+  color: var(--forest);
+}
+
+.product__cta--added {
+  background: transparent;
+  color: var(--forest);
+}
+
+.product__cta:focus-visible {
+  outline: 2px solid var(--forest);
+  outline-offset: 3px;
+}
+
+@media (max-width: 800px) {
+  .product {
+    padding: 28px 20px 56px;
+  }
+  .product__layout {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}
