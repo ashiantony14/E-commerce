@@ -135,3 +135,41 @@
 .card__media img {
   transition: transform 0.4s ease;
 }
+.card__media {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.card__btn {
+  position: absolute;
+  right: 14px;
+  z-index: 2;
+  width: 52px;
+  height: 52px;
+  border: none;
+  border-radius: 50%;
+  background: #fffaf6;
+  color: #4a1f45;
+  font-size: 28px;
+  font-weight: 300;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.card__wish { top: 14px; }
+.card__add  { bottom: 14px; }
+
+.card__wish svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+}
+
+.card__wish--active svg {
+  fill: #d9546e;
+  stroke: #d9546e;
+}

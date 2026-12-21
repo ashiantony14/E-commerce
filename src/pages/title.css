@@ -1,0 +1,108 @@
+.title-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background: #fff8f2;
+
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.title-screen.exit {
+  opacity: 0;
+  transform: scale(1.03);
+  pointer-events: none;
+}
+
+.logo-container {
+  position: relative;
+  width: min(90%, 1000px);
+}
+
+.scriblo-image {
+  width: 100%;
+  height: auto;
+  display: block;
+
+  clip-path: inset(0 100% 0 0);
+
+  animation: drawLogo 3s ease-in-out forwards;
+}
+
+.drawing-pen {
+  position: absolute;
+  top: 32%;
+  left: 0;
+
+  opacity: 0;
+
+  animation: movePen 3s ease-in-out forwards;
+
+  z-index: 2;
+}
+
+@keyframes drawLogo {
+  0% {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  100% {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes movePen {
+  0% {
+    left: 0%;
+    top: 32%;
+    opacity: 0;
+  }
+
+  5% {
+    opacity: 1;
+  }
+
+  50% {
+    left: 48%;
+    top: 20%;
+  }
+
+  85% {
+    left: 83%;
+    top: 30%;
+  }
+
+  100% {
+    left: 88%;
+    top: 32%;
+    opacity: 1;
+  }
+}
+
+@media (max-width: 600px) {
+  .logo-container {
+    width: 95%;
+  }
+
+  .drawing-pen svg {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scriblo-image {
+    animation: none;
+    clip-path: none;
+  }
+
+  .drawing-pen {
+    animation: none;
+    opacity: 1;
+    left: 88%;
+  }
+}

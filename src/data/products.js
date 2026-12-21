@@ -84,9 +84,12 @@ export const products = [
 ];
 export default products;
 export const categories = [
-  { id: "all", label: "All pieces" },
-  { id: "pen", label: "Pens" },
-  { id: "pencils", label: "Pencils" },
-  { id: "notebooks", label: "Notebooks" },
-  {id:"stickynotes",label:"Sticky Notes"}
+  { id: "all", label: "For You" },
+  { id: "pen", label: "Notebooks & Journals" },
+  { id: "pencils", label: "Pens & Pencils" },
+  { id: "notebooks", label: "Art Supplies" },
+  {id:"stickynotes",label:"Sticky Notes"},
+  {id:"i",label:"Desk Accessories"},
+  {id:"s",label:"School Essentials"},
+  {id:"f",label:"Gift Sets"}
 ];

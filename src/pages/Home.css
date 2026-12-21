@@ -51,3 +51,249 @@
     grid-template-columns: 1fr;
   }
 }
+.hero-slide {
+  position: absolute;
+  inset: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+
+  padding: 35px 8%;
+
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(35px);
+
+  transition: opacity 0.8s ease,
+              transform 0.8s ease,
+              visibility 0.8s;
+}
+
+.hero-slide.active {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(0);
+}
+
+.hero-content {
+  flex: 1;
+  max-width: 50%;
+  z-index: 2;
+}
+
+.hero-image {
+  flex: 1;
+  height: 240px;
+  max-width: 45%;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.hero-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+@media (max-width: 650px) {
+  .hero-slide {
+    padding: 25px 40px;
+    gap: 12px;
+  }
+
+  .hero-content {
+    max-width: 55%;
+  }
+
+  .hero-image {
+    max-width: 45%;
+    height: 160px;
+  }
+
+  .hero-content h1 {
+    font-size: 30px;
+  }
+}/* HERO SLIDER */
+
+.hero-slider {
+  position: relative;
+  width: 100%;
+  height: 300px;
+  overflow: hidden;
+  margin-bottom: 35px;
+  background: #f1eee8;
+}
+
+.hero-slide {
+  position: absolute;
+  inset: 0;
+
+  display: flex;
+  align-items: center;
+
+  padding: 45px 8%;
+
+  opacity: 0;
+  visibility: hidden;
+
+  transform: translateX(35px);
+
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s ease,
+    visibility 0.8s;
+}
+
+.hero-slide.active {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(0);
+}
+
+/* Slide backgrounds */
+
+.slide-one {
+  background: linear-gradient(110deg, #eee5dc, #f8f2eb);
+  color: #49372f;
+}
+
+.slide-two {
+  background: linear-gradient(110deg, #e8dedb, #f6eae8);
+  color: #713b4b;
+}
+
+.slide-three {
+  background: linear-gradient(110deg, #e6e8df, #f2f0e7);
+  color: #414a36;
+}
+
+/* Text */
+
+.hero-content {
+  max-width: 650px;
+}
+
+.hero-eyebrow {
+  font-family: Georgia, serif;
+  font-style: italic;
+  letter-spacing: 3px;
+  font-size: 15px;
+  margin-bottom: 12px;
+}
+
+.hero-content h1 {
+  font-family: "Brush Script MT", "Segoe Script", cursive;
+  font-size: clamp(38px, 5vw, 65px);
+  font-weight: 500;
+  margin: 0 0 12px;
+}
+
+.hero-description {
+  font-size: 15px;
+  margin-bottom: 22px;
+}
+
+/* Button */
+
+.hero-button {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 30px;
+  background: #414a36;
+  color: white;
+  font-size: 14px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.hero-button:hover {
+  background: #713b4b;
+  transform: translateY(-2px);
+}
+
+/* Arrows */
+
+.hero-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+
+  width: 38px;
+  height: 38px;
+
+  border: 1px solid rgba(70, 60, 50, 0.2);
+  border-radius: 50%;
+
+  background: rgba(255, 255, 255, 0.7);
+  color: #413b35;
+
+  cursor: pointer;
+  z-index: 5;
+}
+
+.hero-prev {
+  left: 20px;
+}
+
+.hero-next {
+  right: 20px;
+}
+
+/* Dots */
+
+.hero-dots {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+
+  display: flex;
+  gap: 9px;
+  z-index: 5;
+}
+
+.hero-dots button {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+
+  border: none;
+  border-radius: 10px;
+
+  background: #b8afa6;
+  cursor: pointer;
+
+  transition: 0.3s ease;
+}
+
+.hero-dots button.active {
+  width: 25px;
+  background: #713b4b;
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+  .hero-slider {
+    height: 260px;
+  }
+
+  .hero-slide {
+    padding: 30px 45px;
+  }
+
+  .hero-content h1 {
+    font-size: 39px;
+  }
+
+  .hero-description {
+    font-size: 13px;
+  }
+
+  .hero-eyebrow {
+    font-size: 12px;
+  }
+}

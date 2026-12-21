@@ -1,18 +1,31 @@
+import { useState } from "react";
 import "./ProductCard.css";
 
 export default function ProductCard({ product, added, onAdd }) {
   const { id, name, price, variant, badge, tone, image } = product;
+  const [liked, setLiked] = useState(false);
 
   return (
     <article className="card">
       <div className={`card__media card__media--${tone}`}>
         {image && <img src={image} alt={name} />}
-
         {badge && <span className="card__badge">{badge}</span>}
 
         <button
           type="button"
-          className={`card__add ${added ? "card__add--added" : ""}`}
+          className={`card__btn card__wish ${liked ? "card__wish--active" : ""}`}
+          aria-label={`Wishlist ${name}`}
+          aria-pressed={liked}
+          onClick={() => setLiked(!liked)}
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 21C5 15.5 2 12 2 8.5A5 5 0 0 1 12 6a5 5 0 0 1 10 2.5c0 3.5-3 7-10 12.5z" />
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          className="card__btn card__add"
           aria-label={`${added ? "Remove" : "Add"} ${name} ${added ? "from" : "to"} cart`}
           aria-pressed={added}
           onClick={onAdd}
@@ -23,12 +36,9 @@ export default function ProductCard({ product, added, onAdd }) {
 
       <div className="card__info">
         <h3 className="card__name">
-          {/* The link's ::after stretches over the whole card, so the entire card is clickable */}
-          <a className="card__link" href={`#/product/${id}`}>
-            {name}
-          </a>
+          <a className="card__link" href={`#/product/${id}`}>{name}</a>
         </h3>
-        <span className="card__price">Rs.{price.toFixed(2)}</span>
+        <span className="card__price">Rs. {price.toFixed(2)}</span>
         {variant && <p className="card__variant">{variant}</p>}
       </div>
     </article>

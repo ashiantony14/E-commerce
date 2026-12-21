@@ -10,7 +10,7 @@ export default function Navbar({ search, onSearch, wishlistCount = 0, cartCount 
 
   return (
     <header className="navbar">
-      <a href="#/" className="navbar-logo">Logo</a>
+      <a href="#/" className="navbar-logo">Scriblo</a>
 
       <form className="navbar-search" role="search" onSubmit={(e) => e.preventDefault()}>
         <Search size={18} aria-hidden="true" />
