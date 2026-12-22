@@ -96,6 +96,9 @@ export default function App() {
     content = <Profile />;
   }
 
+
+
+
   return (
     <>
       <Navbar

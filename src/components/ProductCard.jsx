@@ -1,9 +1,7 @@
-import { useState } from "react";
 import "./ProductCard.css";
 
-export default function ProductCard({ product, added, onAdd }) {
+export default function ProductCard({ product, added, onAdd, wishlisted = false, onWishlist }) {
   const { id, name, price, variant, badge, tone, image } = product;
-  const [liked, setLiked] = useState(false);
 
   return (
     <article className="card">
@@ -13,10 +11,14 @@ export default function ProductCard({ product, added, onAdd }) {
 
         <button
           type="button"
-          className={`card__btn card__wish ${liked ? "card__wish--active" : ""}`}
-          aria-label={`Wishlist ${name}`}
-          aria-pressed={liked}
-          onClick={() => setLiked(!liked)}
+          className={`card__btn card__wish ${wishlisted ? "card__wish--active" : ""}`}
+          aria-label={`${wishlisted ? "Remove" : "Add"} ${name} ${wishlisted ? "from" : "to"} wishlist`}
+          aria-pressed={wishlisted}
+          onClick={(e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            onWishlist?.();
+          }}
         >
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M12 21C5 15.5 2 12 2 8.5A5 5 0 0 1 12 6a5 5 0 0 1 10 2.5c0 3.5-3 7-10 12.5z" />

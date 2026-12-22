@@ -173,3 +173,6 @@
   fill: #d9546e;
   stroke: #d9546e;
 }
+.card__wish--active svg {
+  fill: currentColor;
+}

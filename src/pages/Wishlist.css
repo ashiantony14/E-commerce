@@ -1,8 +1,91 @@
-.wishlist { padding: 40px clamp(16px, 4vw, 68px); font-family: "DM Sans", sans-serif; color: #262822; }
-.wishlist h1 { font-family: "Playfair Display", serif; font-weight: 400; }
-.wishlist-grid { list-style: none; padding: 0; display: grid; gap: 32px; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
-.wishlist-grid img { width: 100%; aspect-ratio: 6 / 5; object-fit: cover; }
-.wishlist-grid h2 { font: 400 22px "Playfair Display", serif; }
-.wishlist-grid a { color: inherit; text-decoration: none; }
-.wishlist-grid button { display: block; width: 100%; margin-top: 8px; padding: 11px; border: 1px solid #dedcd3; border-radius: 999px; background: none; font: inherit; cursor: pointer; }
-.wishlist-grid .wishlist-add { background: #3a4030; color: #fff; }
+.wishlist {
+  --wine: #6e2438;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+.wishlist__header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.wishlist__header h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: 1.4rem;
+}
+.wishlist__header svg { color: var(--wine); }
+.wishlist__move {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: 0;
+  color: var(--wine);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.wishlist__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.wish-card {
+  display: flex;
+  flex-direction: column;
+  padding: 8px 8px 12px;
+  background: #fff;
+  border: 1px solid #f0e2e4;
+  border-radius: 12px;
+}
+.wish-card__media { position: relative; }
+.wish-card__media a {
+  display: block;
+  aspect-ratio: 6 / 5;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #f8e9ea;
+}
+.wish-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.wish-card__heart {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--wine);
+  cursor: pointer;
+}
+.wish-card h3 { margin: 10px 4px 4px; font-size: 0.95rem; }
+.wish-card__price { margin: 0 4px 12px; font-weight: 600; }
+.wish-card__button {
+  margin-top: auto;
+  padding: 10px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--wine);
+  color: #fff;
+  font: inherit;
+  font-size: 0.9rem;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}

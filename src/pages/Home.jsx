@@ -4,13 +4,14 @@ import ProductCard from "../components/ProductCard.jsx";
 import { products, categories } from "../data/products.js";
 import "./Home.css";
 
+
 const slides = [
   {
     eyebrow: "A LITTLE INSPIRATION",
     title: "Make Every Day Creative.",
     description: "Discover stationery that makes every idea special.",
     button: "Explore Collection",
-    image: "",
+    image: "diary.jpeg",
     theme: "slide-one",
   },
   {
@@ -18,7 +19,7 @@ const slides = [
     title: "Beautiful Pages, Endless Possibilities.",
     description: "Find notebooks and journals for all your thoughts.",
     button: "Explore Journals",
-    image: "/images/hero-notebooks.jpg",
+    image: "notebook.webp",
     theme: "slide-two",
   },
   {
@@ -26,7 +27,7 @@ const slides = [
     title: "Add Colour To Your Ideas.",
     description: "Everything you need to create something wonderful.",
     button: "Explore Art Supplies",
-    image: "/images/hero-pens.jpg",
+    image: "pen.webp",
     theme: "slide-three",
   },
 ];
@@ -36,6 +37,8 @@ export default function Home({
   onFilter,
   cart,
   onToggleCart,
+  wishlist=[],
+  onToggleWishlist,
   search = "",
 }) {
   const [currentSlide, setCurrentSlide] = useState(0);
@@ -147,6 +150,8 @@ export default function Home({
             product={product}
             added={cart.includes(product.id)}
             onAdd={() => onToggleCart(product.id)}
+            wishlisted={wishlist.includes(product.id)}
+            onWishlist={() => onToggleWishlist(product.id)}
           />
         ))}
       </div>

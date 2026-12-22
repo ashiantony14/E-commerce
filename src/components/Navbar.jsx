@@ -1,26 +1,65 @@
+import { useState } from "react";
 import { Search, Heart, ShoppingBag, User } from "lucide-react";
+import { products } from "../data/products.js";
 import "./Navbar.css";
+import "./SearchBar.css"; // styles for the suggestion list
 
-export default function Navbar({ search, onSearch, wishlistCount = 0, cartCount = 0 }) {
+export default function Navbar({ search = "", onSearch, wishlistCount = 0, cartCount = 0 }) {
   const actions = [
     { to: "#/wishlist", label: "Wishlist", Icon: Heart, count: wishlistCount },
     { to: "#/cart", label: "Cart", Icon: ShoppingBag, count: cartCount },
     { to: "#/profile", label: "Profile", Icon: User },
   ];
 
+  const [open, setOpen] = useState(false);
+  const q = search.trim().toLowerCase();
+  const suggestions = products
+    .filter((p) => p.name.toLowerCase().includes(q))
+    .slice(0, 6);
+
   return (
     <header className="navbar">
       <a href="#/" className="navbar-logo">Scriblo</a>
 
-      <form className="navbar-search" role="search" onSubmit={(e) => e.preventDefault()}>
+      <form
+        className="navbar-search"
+        role="search"
+        onSubmit={(e) => {
+          e.preventDefault();
+          setOpen(false);
+        }}
+      >
         <Search size={18} aria-hidden="true" />
         <input
           type="search"
           placeholder="Search pens, notebooks, sticky notes"
           aria-label="Search products"
           value={search}
-          onChange={(e) => onSearch(e.target.value)}
+          onChange={(e) => {
+            onSearch(e.target.value);
+            setOpen(true);
+          }}
+          onFocus={() => setOpen(true)}
+          onBlur={() => setOpen(false)}
         />
+
+        {open && q && (
+          <ul className="search-list">
+            {suggestions.length === 0 && <li>No related results</li>}
+            {suggestions.map((p) => (
+              <li
+                key={p.id}
+                onMouseDown={(e) => {
+                  e.preventDefault();
+                  onSearch(p.name);
+                  setOpen(false);
+                }}
+              >
+                {p.name}
+              </li>
+            ))}
+          </ul>
+        )}
       </form>
 
       <nav className="navbar-actions">
