@@ -6,17 +6,17 @@ export const slides = [
 
 // `id` must match product.category in products.js
 export const shopCategories = [
-  ["notebooks", "Notebooks & Journals", "/images/note-logo.jpeg"],
-  ["pens", "Pens & Pencils", "/images/pen-logo.jpeg"],
+  ["note", "Notebooks & Journals", "/images/note-logo.jpeg"],
+  ["pencil", "Pens & Pencils", "/images/pen-logo.jpeg"],
   ["highlighters", "Highlighters", "/images/highlighter-logo.jpeg"],
-  ["sticky-notes", "Sticky Notes", "/images/stickynote-logo.jpeg"],
+  ["stickynotes", "Sticky Notes", "/images/stickynote-logo.jpeg"],
   ["art", "Art Supplies", "/images/art-logo.jpeg"],
-  ["pouches", "Pencil Pouches", "/images/pouch-logo.jpeg"],
+  ["pouch", "Pencil Pouches", "/images/pouch-logo.jpeg"],
   ["desk", "Desk Accessories", "/images/desk-logo.jpeg"],
   
   ["stickers", "Stickers", "/images/stickers-logo.jpeg"],
-  ["planners", "Planners & Diaries", "/images/planners-logo.jpeg"],
-  ["gifts", "Gift Sets", "/images/gift-logo.jpeg"],
+  ["planner", "Planners & Diaries", "/images/planners-logo.jpeg"],
+  ["gift", "Gift Sets", "/images/gift-logo.jpeg"],
 ].map(([id, label, image]) => ({ id, label, image }));
 
 export const palette = [
@@ -25,7 +25,7 @@ export const palette = [
 ].map(([id, hex]) => ({ id, hex }));
 
 export const moods = [
-  { label: "Study Mode", category: "notebooks", image: "/images/study.jpeg" },
+  { label: "Study Mode", category: "note", image: "/images/study.jpeg" },
   { label: "Cute Vibes", category: "stickers", image: "/images/cute.jpeg" },
   { label: "Artistic Soul", category: "art", image: "/images/artistic.jpeg" },
   { label: "Desk Glow", category: "desk", image: "/images/glow.jpeg" },

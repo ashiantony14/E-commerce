@@ -1,0 +1,9 @@
+.filters button { font: inherit; }
+.filters { padding: 16px; border: 1px solid #efd6cf; border-radius: 14px; }
+.filters header { display: flex; justify-content: space-between; }
+.filters h2 { display: flex; gap: 6px; margin: 0; font-size: 1.1rem; }
+.filters h3 { margin: 18px 0 8px; font-size: 1rem; }
+.filters label { display: flex; gap: 8px; margin: 6px 0; cursor: pointer; }
+.filters input { accent-color: #7d2c3b; }
+.filters .link { padding: 0; border: 0; background: none; color: #7d2c3b; cursor: pointer; }
+.filters .primary { width: 100%; margin-top: 18px; padding: 10px; border: 0; border-radius: 24px; background: #7d2c3b; color: #fff; cursor: pointer; }

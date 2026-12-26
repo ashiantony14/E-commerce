@@ -48,7 +48,7 @@ export const products = [
     
     category: "note",
     
-    tone: "notebook",
+    tone: "note",
     image: "/images/notebook.webp",
   },
   {
@@ -84,12 +84,15 @@ export const products = [
 ];
 export default products;
 export const categories = [
-  { id: "all", label: "For You" },
+  
   { id: "note", label: "Notebooks & Journals" },
   { id: "pencil", label: "Pens & Pencils" },
   { id: "art", label: "Art Supplies" },
+  { id: "highlighters", label: "Highlighters" },
   {id:"stickynotes",label:"Sticky Notes"},
   {id:"desk",label:"Desk Accessories"},
-  {id:"school",label:"School Essentials"},
+  {id:"pouch",label:"Pencil Pouches"},
+  {id:"stickers",label:"Stickers"},
+  {id:"planner",label:"Planners & Diaries"},
   {id:"gift",label:"Gift Sets"}
 ];

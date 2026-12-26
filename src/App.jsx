@@ -9,15 +9,18 @@ import Title from "./pages/title.jsx";
 import Checkout from "./pages/Checkout.jsx";
 import Login from "./pages/Login.jsx";
 import Signup from "./pages/Signup.jsx";
+import Shop from "./pages/Shop.jsx";
 
-const PAGES = ["wishlist", "cart", "profile", "checkout", "login", "signup"];
+const PAGES = ["wishlist", "cart", "profile", "checkout", "login", "signup", "shop"];
 
 // "#/" -> home, "#/product/3" -> product 3, "#/cart" -> cart, etc.
 const parseHash = () => {
   const match = window.location.hash.match(/^#\/product\/(.+)$/);
   if (match) return { page: "product", id: match[1] };
 
-  const page = window.location.hash.replace("#/", "");
+  const page = window.location.hash.replace("#/", "").split("?")[0];
+if (page === "shop") return { page };
+
   return PAGES.includes(page) ? { page } : { page: "home" };
 };
 
@@ -35,7 +38,7 @@ export default function App() {
   const [cart, setCart] = useState([]);
   const [wishlist, setWishlist] = useState([]);
   const [qty, setQty] = useState({});
-  const [active, setActive] = useState("all");
+  
   const [search, setSearch] = useState("");
   const [account, setAccount] = useState(null);
   const [loggedIn, setLoggedIn] = useState(false);
@@ -88,9 +91,19 @@ export default function App() {
   );
 
   const pages = {
-    home: <Home active={active} onFilter={setActive} search={search} {...shared} />,
+    home: (
+  <Home
+    active="all"
+    onFilter={(id) => {
+      window.location.hash = id === "all" ? "#/shop" : `#/shop?category=${id}`;
+    }}
+    search={search}
+    {...shared}
+  />
+),
     product: <ProductPage id={route.id} {...shared} />,
     wishlist: <Wishlist {...shared} />,
+    shop: <Shop {...shared} />,
     cart: <Cart {...shared} qty={qty} onQty={onQty} />,
     checkout: (
       <Checkout
