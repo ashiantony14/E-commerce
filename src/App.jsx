@@ -6,18 +6,19 @@ import Wishlist from "./pages/Wishlist.jsx";
 import Cart from "./pages/Cart.jsx";
 import Profile from "./pages/Profile.jsx";
 import Title from "./pages/title.jsx";
+import Checkout from "./pages/Checkout.jsx";
+import Login from "./pages/Login.jsx";
+import Signup from "./pages/Signup.jsx";
+
+const PAGES = ["wishlist", "cart", "profile", "checkout", "login", "signup"];
 
 // "#/" -> home, "#/product/3" -> product 3, "#/cart" -> cart, etc.
 const parseHash = () => {
   const match = window.location.hash.match(/^#\/product\/(.+)$/);
-
   if (match) return { page: "product", id: match[1] };
 
   const page = window.location.hash.replace("#/", "");
-
-  return ["wishlist", "cart", "profile"].includes(page)
-    ? { page }
-    : { page: "home" };
+  return PAGES.includes(page) ? { page } : { page: "home" };
 };
 
 const toggle = (id) => (list) =>
@@ -30,35 +31,36 @@ const goBack = () => {
 
 export default function App() {
   const [showIntro, setShowIntro] = useState(true);
-
   const [route, setRoute] = useState(parseHash);
   const [cart, setCart] = useState([]);
   const [wishlist, setWishlist] = useState([]);
   const [qty, setQty] = useState({});
   const [active, setActive] = useState("all");
   const [search, setSearch] = useState("");
+  const [account, setAccount] = useState(null);
+  const [loggedIn, setLoggedIn] = useState(false);
 
   useEffect(() => {
     const onChange = () => {
       setRoute(parseHash());
       window.scrollTo(0, 0);
     };
-
     window.addEventListener("hashchange", onChange);
-
     return () => window.removeEventListener("hashchange", onChange);
   }, []);
 
   const toggleCart = (id) => setCart(toggle(id));
   const toggleWishlist = (id) => setWishlist(toggle(id));
+  const onQty = (id, n) => setQty((q) => ({ ...q, [id]: n }));
 
-  // Search function
   const handleSearch = (value) => {
     setSearch(value);
+    if (route.page !== "home") window.location.hash = "#/";
+  };
 
-    if (route.page !== "home") {
-      window.location.hash = "#/";
-    }
+  const enter = () => {
+    setLoggedIn(true);
+    window.location.hash = "#/";
   };
 
   const shared = {
@@ -68,36 +70,54 @@ export default function App() {
     onToggleWishlist: toggleWishlist,
   };
 
-  // Display title page first
   if (showIntro) {
-    return <Title onComplete={() => setShowIntro(false)} />;
+    return <Title onDone={() => setShowIntro(false)} />;
   }
 
-  let content;
+  const login = <Login account={account} onLogin={enter} />;
+  const signup = (
+    <Signup
+      onSignup={(data) => {
+        setAccount({
+          ...data,
+          joined: new Date().toLocaleDateString("en-IN", { month: "short", year: "numeric" }),
+        });
+        enter();
+      }}
+    />
+  );
 
-  if (route.page === "product") {
-    content = <ProductPage id={route.id} {...shared} />;
-  } else if (route.page === "home") {
-    content = (
-      <Home
-        active={active}
-        onFilter={setActive}
-        search={search}
-        {...shared}
+  const pages = {
+    home: <Home active={active} onFilter={setActive} search={search} {...shared} />,
+    product: <ProductPage id={route.id} {...shared} />,
+    wishlist: <Wishlist {...shared} />,
+    cart: <Cart {...shared} qty={qty} onQty={onQty} />,
+    checkout: (
+      <Checkout
+        cart={cart}
+        qty={qty}
+        onPlaceOrder={() => {
+          setCart([]);
+          setQty({});
+        }}
       />
-    );
-  } else if (route.page === "wishlist") {
-    content = <Wishlist {...shared} />;
-  } else if (route.page === "cart") {
-    const onQty = (id, n) => setQty((q) => ({ ...q, [id]: n }));
-
-    content = <Cart {...shared} qty={qty} onQty={onQty} />;
-  } else {
-    content = <Profile />;
-  }
-
-
-
+    ),
+    profile: loggedIn ? (
+      <Profile
+        account={account}
+        wishlist={wishlist}
+        onLogout={() => {
+          setLoggedIn(false);
+          window.location.hash = "#/login";
+        }}
+        onSave={(data) => setAccount((a) => ({ ...a, ...data }))}
+      />
+    ) : (
+      login
+    ),
+    login,
+    signup,
+  };
 
   return (
     <>
@@ -125,7 +145,7 @@ export default function App() {
         </button>
       )}
 
-      {content}
+      {pages[route.page]}
     </>
   );
 }

@@ -1,0 +1,7 @@
+.categories ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; padding: 0; list-style: none; }
+.categories li { width: calc((100% - 7 * 16px) / 8); }
+.categories button { width: 100%; border: 0; background: none; cursor: pointer; font: inherit; color: #5a2a30; padding: 0; }
+.categories img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; margin-bottom: 8px; border-radius: 12px; background: #ead8ce; }
+.categories [aria-pressed="true"] img { outline: 2px solid #5a2a30; outline-offset: 2px; }
+@media (max-width: 800px) { .categories li { width: calc((100% - 3 * 16px) / 4); } }
+@media (max-width: 480px) { .categories li { width: calc((100% - 2 * 16px) / 3); } }

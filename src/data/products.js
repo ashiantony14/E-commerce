@@ -6,7 +6,7 @@ export const products = [
     name: "Cute Pink Rose & Butterfly  Black Gel Pens ",
     price: 99,
     
-    category: "pen",
+    category: "pencil",
     badge: "Bestseller",
     tone: "pen",
     image: "/images/pen2.webp",
@@ -16,7 +16,7 @@ export const products = [
     name: "Cute Erasable Gel Pens",
     price:99,
     
-    category: "pen",
+    category: "pencil",
     badge: "",
     tone: "pen",
     image: "/images/pen.webp",
@@ -26,7 +26,7 @@ export const products = [
     name: " Unicorn Dream HB Pencil  ",
     price: 198,
     
-    category: "pencils",
+    category: "pencil",
     badge: "New",
     tone: "pencil",
     image: "/images/pencil.webp",
@@ -36,7 +36,7 @@ export const products = [
     name: "Cute Bunny Magic Writing Pencil",
     price: 248,
   
-    category: "pencils",
+    category: "pencil",
     badge: "",
     tone: "pencil",
     image: "/images/pencil2.webp",
@@ -46,7 +46,7 @@ export const products = [
     name: "Cute Transparent Little White Cat Diary  ",
     price:399,
     
-    category: "notebooks",
+    category: "note",
     
     tone: "notebook",
     image: "/images/notebook.webp",
@@ -56,7 +56,7 @@ export const products = [
     name: " Dot Grid Notebook Spiral ",
     price: 448,
     
-    category: "notebooks",
+    category: "note",
     badge: "",
     tone: "notebook",
     image: "/images/notebook2.webp",
@@ -85,11 +85,11 @@ export const products = [
 export default products;
 export const categories = [
   { id: "all", label: "For You" },
-  { id: "pen", label: "Notebooks & Journals" },
-  { id: "pencils", label: "Pens & Pencils" },
-  { id: "notebooks", label: "Art Supplies" },
+  { id: "note", label: "Notebooks & Journals" },
+  { id: "pencil", label: "Pens & Pencils" },
+  { id: "art", label: "Art Supplies" },
   {id:"stickynotes",label:"Sticky Notes"},
-  {id:"i",label:"Desk Accessories"},
-  {id:"s",label:"School Essentials"},
-  {id:"f",label:"Gift Sets"}
+  {id:"desk",label:"Desk Accessories"},
+  {id:"school",label:"School Essentials"},
+  {id:"gift",label:"Gift Sets"}
 ];

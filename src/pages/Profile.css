@@ -1,6 +1,59 @@
-.profile { max-width: 480px; margin: 0 auto; padding: 40px 16px; font-family: "DM Sans", sans-serif; color: #262822; }
-.profile h1 { font-family: "Playfair Display", serif; font-weight: 400; }
-.profile form { display: grid; gap: 16px; }
-.profile label { display: grid; gap: 6px; }
-.profile input, .profile textarea { padding: 12px 16px; border: 1px solid #dedcd3; border-radius: 12px; font: inherit; }
-.profile button { padding: 13px; border: 0; border-radius: 999px; background: #3a4030; color: #fff; font: inherit; cursor: pointer; }
+@import url("https://fonts.googleapis.com/css2?family=Caveat:wght@500&display=swap");
+
+.profile {
+  --wine: #4a1f2e;
+  --line: #ead7da;
+  --card: #fdf6f4;
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 16px;
+  background: #fbf0ee;
+  color: #33161f;
+  text-align: left;
+}
+.profile *, .profile *::before { box-sizing: border-box; }
+.profile button { font: inherit; color: inherit; cursor: pointer; }
+.profile .icon { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+.profile-banner { padding: 40px 16px; border-radius: 12px; background: var(--wine); color: #fbe4e6; font: 500 2.6rem "Caveat", cursive; text-align: center; }
+.profile-layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 24px; margin-top: 24px; align-items: start; }
+
+.profile-menu, .profile-card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; }
+.profile-menu { display: flex; flex-direction: column; gap: 4px; padding: 14px; }
+.profile-menu button { display: flex; align-items: center; gap: 14px; padding: 13px 14px; border: 0; border-radius: 10px; background: none; }
+.profile .profile-menu button[aria-current="true"] { background: var(--wine); color: #fff; }
+.profile-menu hr { width: 90%; border: 0; border-top: 1px solid var(--line); }
+
+.profile-content { display: flex; flex-direction: column; gap: 20px; }
+.profile-card { padding: 22px 26px; }
+.profile-card__header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+.profile-card h2 { display: flex; align-items: center; gap: 14px; margin: 0; font-size: 1.15rem; }
+.profile-card address { font-style: normal; line-height: 1.6; }
+
+.profile-summary { display: flex; align-items: center; gap: 30px; flex-wrap: wrap; }
+.profile-summary h1 { margin: 0; font-size: 2.2rem; }
+.profile-summary p { margin: 8px 0 0; }
+.profile-summary > button { margin-left: auto; align-self: flex-start; }
+.profile-avatar { position: relative; width: 140px; height: 140px; display: grid; place-items: center; overflow: hidden; border-radius: 50%; background: #dfabb7; font-size: 3rem; }
+.profile-avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+.profile-details { margin: 0; }
+.profile-details div { display: grid; grid-template-columns: 160px minmax(0, 1fr); padding: 6px 0; }
+.profile-details dd { margin: 0; overflow-wrap: anywhere; }
+
+.profile-button { padding: 9px 18px; border: 1px solid var(--wine); border-radius: 999px; background: none; }
+.profile .profile-button--solid { background: var(--wine); color: #fff; }
+.profile .profile-link { padding: 0; border: 0; background: none; color: #8a2c45; text-decoration: underline; }
+.profile-form { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.profile-form label { display: flex; flex-direction: column; gap: 4px; }
+.profile-form input { min-width: 0; padding: 9px; border: 1px solid var(--line); border-radius: 8px; font: inherit; }
+.profile-form__actions { grid-column: 1 / -1; display: flex; gap: 10px; }
+
+.profile-wishlist { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.profile-wishlist img { width: 100%; aspect-ratio: 5 / 4; object-fit: cover; border-radius: 10px; }
+
+@media (max-width: 760px) {
+  .profile-layout, .profile-form { grid-template-columns: 1fr; }
+  .profile-wishlist { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .profile-details div { grid-template-columns: 80px minmax(0, 1fr); }
+}

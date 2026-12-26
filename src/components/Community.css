@@ -1,0 +1,6 @@
+.reviews { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.reviews figure { margin: 0; padding: 14px 20px; border: 1px solid #e3cbc3; border-radius: 10px; }
+.reviews span { color: #e8a02c; }
+.reviews blockquote { margin: 6px 0; }
+.newsletter { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 16px; margin-top: 24px; padding: 8px 16px; border-radius: 10px; background: #ebd0cb; }
+.newsletter input { flex: 0 1 260px; padding: 9px 16px; border: 0; border-radius: 99px; font: inherit; }

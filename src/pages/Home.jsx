@@ -1,161 +1,74 @@
-import { useState, useEffect } from "react";
-import FilterChips from "../components/FilterChips.jsx";
+import { useRef, useState } from "react";
+import Hero from "../components/Hero.jsx";
+import CategoryGrid from "../components/CategoryGrid.jsx";
+import Discover from "../components/Discover.jsx";
 import ProductCard from "../components/ProductCard.jsx";
-import { products, categories } from "../data/products.js";
+import Community from "../components/Community.jsx";
+import { products } from "../data/products.js";
 import "./Home.css";
 
-
-const slides = [
-  {
-    eyebrow: "A LITTLE INSPIRATION",
-    title: "Make Every Day Creative.",
-    description: "Discover stationery that makes every idea special.",
-    button: "Explore Collection",
-    image: "diary.jpeg",
-    theme: "slide-one",
-  },
-  {
-    eyebrow: "WRITE YOUR STORY",
-    title: "Beautiful Pages, Endless Possibilities.",
-    description: "Find notebooks and journals for all your thoughts.",
-    button: "Explore Journals",
-    image: "notebook.webp",
-    theme: "slide-two",
-  },
-  {
-    eyebrow: "FOR YOUR CREATIVE SIDE",
-    title: "Add Colour To Your Ideas.",
-    description: "Everything you need to create something wonderful.",
-    button: "Explore Art Supplies",
-    image: "pen.webp",
-    theme: "slide-three",
-  },
-];
-
 export default function Home({
-  active,
-  onFilter,
-  cart,
-  onToggleCart,
-  wishlist=[],
-  onToggleWishlist,
-  search = "",
+  active, onFilter, cart, onToggleCart,
+  wishlist = [], onToggleWishlist, search = "",
 }) {
-  const [currentSlide, setCurrentSlide] = useState(0);
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentSlide((prev) => (prev + 1) % slides.length);
-    }, 4000);
-
-    return () => clearInterval(interval);
-  }, []);
+  const [colour, setColour] = useState(null);
+  const [showAll, setShowAll] = useState(false);
+  const productsRef = useRef(null);
 
   const query = search.trim().toLowerCase();
+  const filtering = active !== "all" || query !== "" || colour !== null;
 
-  const visible = products.filter(
+  const matches = products.filter(
     (p) =>
       (active === "all" || p.category === active) &&
+      (!colour || p.colors?.includes(colour)) &&
       p.name.toLowerCase().includes(query)
   );
+  const visible = filtering || showAll ? matches : matches.slice(0, 5);
 
-  const changeSlide = (index) => {
-    setCurrentSlide(index);
+  const scrollToProducts = () =>
+    productsRef.current.scrollIntoView({ behavior: "smooth" });
+
+  const selectCategory = (id) => {
+    onFilter(id);
+    scrollToProducts();
+  };
+
+  const viewAll = () => {
+    onFilter("all");
+    setColour(null);
+    setShowAll(true);
   };
 
   return (
-    <section className="collection">
+    <div className="home">
+      <Hero onExplore={scrollToProducts} />
+      <div className="home__body">
+        <CategoryGrid active={active} onSelect={selectCategory} />
+        <Discover colour={colour} onColour={setColour} onSelect={selectCategory} />
 
-      {/* Promotional Slider */}
-      <div className="hero-slider">
+        <section ref={productsRef}>
+          <div className="home__head">
+            <h2 className="heading">{filtering ? "Your Picks" : "Best Sellers"}</h2>
+            <button className="btn btn--outline" onClick={viewAll}>View All →</button>
+          </div>
+          {visible.length === 0 && <p>No products match. Try another category or colour.</p>}
+          <div className="home__grid">
+            {visible.map((product) => (
+              <ProductCard
+                key={product.id}
+                product={product}
+                added={cart.includes(product.id)}
+                onAdd={() => onToggleCart(product.id)}
+                wishlisted={wishlist.includes(product.id)}
+                onWishlist={() => onToggleWishlist(product.id)}
+              />
+            ))}
+          </div>
+        </section>
 
-        {slides.map((slide, index) => (
-          <div
-  key={index}
-  className={`hero-slide ${slide.theme} ${
-    currentSlide === index ? "active" : ""
-  }`}
->
-  <div className="hero-content">
-    <p className="hero-eyebrow">{slide.eyebrow}</p>
-    <h1>{slide.title}</h1>
-    <p className="hero-description">{slide.description}</p>
-
-    <button className="hero-button" onClick={() => onFilter("all")}>
-      {slide.button} →
-    </button>
-  </div>
-
-  <div className="hero-image">
-    <img src={slide.image} alt={slide.title} />
-  </div>
-</div>
-        ))}
-
-        {/* Slider arrows */}
-        <button
-          className="hero-arrow hero-prev"
-          onClick={() =>
-            changeSlide(
-              (currentSlide - 1 + slides.length) % slides.length
-            )
-          }
-          aria-label="Previous slide"
-        >
-          &#10094;
-        </button>
-
-        <button
-          className="hero-arrow hero-next"
-          onClick={() =>
-            changeSlide((currentSlide + 1) % slides.length)
-          }
-          aria-label="Next slide"
-        >
-          &#10095;
-        </button>
-
-        {/* Slider indicators */}
-        <div className="hero-dots">
-          {slides.map((_, index) => (
-            <button
-              key={index}
-              className={currentSlide === index ? "active" : ""}
-              onClick={() => changeSlide(index)}
-              aria-label={`Go to slide ${index + 1}`}
-            />
-          ))}
-        </div>
-
+        <Community />
       </div>
-
-      {/* Categories */}
-      <div className="collection__head">
-        <FilterChips
-          options={categories}
-          active={active}
-          onChange={onFilter}
-        />
-      </div>
-
-      {/* Products */}
-      {visible.length === 0 && (
-        <p>No products match your search. Try another word or category.</p>
-      )}
-
-      <div className="collection__grid">
-        {visible.map((product) => (
-          <ProductCard
-            key={product.id}
-            product={product}
-            added={cart.includes(product.id)}
-            onAdd={() => onToggleCart(product.id)}
-            wishlisted={wishlist.includes(product.id)}
-            onWishlist={() => onToggleWishlist(product.id)}
-          />
-        ))}
-      </div>
-
-    </section>
+    </div>
   );
 }

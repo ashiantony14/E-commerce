@@ -1,0 +1,9 @@
+.auth { display: flex; justify-content: center; padding: 32px 16px; background: #fdf3f4; color: #2e1a22; text-align: left; }
+.auth-card { width: 100%; max-width: 380px; display: flex; flex-direction: column; gap: 14px; padding: 24px; background: #fff; border: 1px solid #efdde1; border-radius: 14px; box-sizing: border-box; }
+.auth-card h1 { margin: 0; font-size: 1.6rem; text-align: center; }
+.auth-card label { display: flex; flex-direction: column; gap: 4px; font-size: .9rem; }
+.auth-card input { padding: 10px; border: 1px solid #efdde1; border-radius: 8px; font: inherit; min-width: 0; }
+.auth-card button { padding: 12px; border: 0; border-radius: 8px; background: #6b1f3a; color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+.auth-card p { margin: 0; text-align: center; }
+.auth-card a { color: #6b1f3a; }
+.auth-card .auth-error { color: #b3261e; }

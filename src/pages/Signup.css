@@ -1,0 +1,8 @@
+@import "./Login.css";
+
+.auth-card--wide { max-width: 620px; }
+.auth-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.auth-fields .wide { grid-column: 1 / -1; }
+@media (max-width: 600px) {
+  .auth-fields { grid-template-columns: 1fr; }
+}
