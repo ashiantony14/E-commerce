@@ -13,7 +13,7 @@ export const shopCategories = [
   ["art", "Art Supplies", "/images/art-logo.jpeg"],
   ["pouch", "Pencil Pouches", "/images/pouch-logo.jpeg"],
   ["desk", "Desk Accessories", "/images/desk-logo.jpeg"],
-  
+  ["school", "School Supplies", "/images/write-logo.jpeg"],
   ["stickers", "Stickers", "/images/stickers-logo.jpeg"],
   ["planner", "Planners & Diaries", "/images/planners-logo.jpeg"],
   ["gift", "Gift Sets", "/images/gift-logo.jpeg"],

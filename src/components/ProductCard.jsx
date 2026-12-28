@@ -37,9 +37,9 @@ export default function ProductCard({ product, added, onAdd, wishlisted = false,
       </div>
 
       <div className="card__info">
-        <h3 className="card__name">
+        <p className="card__name">
           <a className="card__link" href={`#/product/${id}`}>{name}</a>
-        </h3>
+        </p>
         <span className="card__price">Rs. {price.toFixed(2)}</span>
         {variant && <p className="card__variant">{variant}</p>}
       </div>

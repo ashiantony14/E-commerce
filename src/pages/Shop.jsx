@@ -1,9 +1,11 @@
 import { useState, useEffect } from "react";
 import { LayoutGrid, List } from "lucide-react";
 import { CATEGORIES, PRODUCTS } from "../data/catalog";
+import { categories as CATEGORY_FILTERS } from "../data/categories";
 import FilterSidebar from "../components/FilterSidebar";
 import ProductCard from "../components/ProductCard.jsx";
 import "./Shop.css";
+import { filtersFor } from "../data/categories";
 
 const PER_PAGE = 10;
 const SORTS = {
@@ -12,11 +14,18 @@ const SORTS = {
   high: (a, b) => b.price - a.price,
 };
 
+// Extra filters apply only when exactly one category is selected
+
+
 function matches(product, params) {
   const categories = params.getAll("category");
   const [min, max] = (params.get("price") ?? "0-99999").split("-").map(Number);
   return (!categories.length || categories.includes(product.category))
-    && product.price >= min && product.price <= max;
+    && product.price >= min && product.price <= max
+    && filtersFor(params).every((f) => {
+      const chosen = params.getAll(f.key);
+      return !chosen.length || chosen.includes(product[f.key]);
+    });
 }
 
 export default function Shop({ cart, onToggleCart, wishlist, onToggleWishlist }) {
@@ -55,6 +64,10 @@ export default function Shop({ cart, onToggleCart, wishlist, onToggleWishlist })
 
   const applyFilters = (draft) => {
     const next = new URLSearchParams(draft);
+    // Drop the old category's choices when the category changes
+    if (next.getAll("category").join() !== params.getAll("category").join()) {
+      filtersFor(params).forEach((f) => next.delete(f.key));
+    }
     next.delete("page");
     setParams(next);
   };
@@ -68,7 +81,7 @@ export default function Shop({ cart, onToggleCart, wishlist, onToggleWishlist })
       </section>
 
       <div className="shop-layout">
-        <FilterSidebar params={params} onApply={applyFilters} />
+        <FilterSidebar params={params} filters={filtersFor(params)} onApply={applyFilters} />
 
         <section>
           <div className="toolbar">

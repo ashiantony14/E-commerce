@@ -1,12 +1,12 @@
 @import url("https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,400;0,500;1,400&family=Dancing+Script:wght@500;600&display=swap");
 
 .home { background: #f8ede7; color: #2e2224; font-family: "Alegreya Sans", sans-serif; }
-.home__body { max-width: 1100px; margin: auto; padding: 16px; display: grid; gap: 32px; grid-template-columns: minmax(0, 1fr); }
-.heading { margin: 0 0 12px; font: 600 1.8rem "Dancing Script", cursive; color: #5a2a30; }
+.home__body { margin: 40px; padding: 16px; display: grid; gap: 32px; grid-template-columns: minmax(0, 1fr); }
+.heading { margin: 0 0 12px; font: 600 2.8rem "Dancing Script", cursive; color: #5a2a30; }
 .heading--center { display: flex; align-items: center; gap: 16px; }
 .heading--center::before, .heading--center::after { content: ""; flex: 1; border-top: 1px solid #c9a7a3; }
 .home__head { display: flex; justify-content: space-between; align-items: center; }
-.home__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 16px; }
+.home__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; }
 .btn { padding: 9px 20px; border: 1px solid #3b3d2c; border-radius: 99px; background: #3b3d2c; color: #fff; font: 500 0.95rem "Alegreya Sans", sans-serif; cursor: pointer; }
 .btn--outline { background: transparent; color: #5a2a30; border-color: #a9797b; }
 .btn--wine { background: #5a2a30; border-color: #5a2a30; }

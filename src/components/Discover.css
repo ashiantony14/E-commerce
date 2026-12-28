@@ -1,4 +1,4 @@
-.discover { display: grid; grid-template-columns: 1fr 1.8fr; gap: 32px; }
+.discover { grid-template-columns: 1fr 1.8fr; gap: 32px; }
 .swatches { display: flex; flex-wrap: wrap; gap: 14px; }
 .swatches button { width: 26px; height: 26px; border-radius: 50%; border: 0; cursor: pointer; }
 .swatches [aria-pressed="true"] { outline: 2px solid #5a2a30; outline-offset: 3px; }

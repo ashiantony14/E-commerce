@@ -1,14 +1,12 @@
-import { useState } from "react";
 import { Funnel } from "lucide-react";
-import { CATEGORIES } from "../data/catalog";
+import { filtersFor } from "../data/categories";
 import "./FilterSidebar.css";
 
 const PRICES = [["0-99", "Under ₹100"], ["100-300", "₹100 – ₹300"], ["301-500", "₹300 – ₹500"], ["501-99999", "₹500+"]];
 
 // Every change is written straight to the URL, so results update at once
 export default function FilterSidebar({ params, onApply }) {
-  const [showAll, setShowAll] = useState(() =>
-    CATEGORIES.slice(6).some((c) => params.getAll("category").includes(c.slug)));
+  const filters = filtersFor(params);
 
   const has = (key, value) => params.getAll(key).includes(value);
 
@@ -19,6 +17,14 @@ export default function FilterSidebar({ params, onApply }) {
     const result = single ? [value]
       : values.includes(value) ? values.filter((v) => v !== value) : [...values, value];
     result.forEach((v) => next.append(key, v));
+    onApply(next);
+  };
+
+  // Removes the filters and price, but keeps the category, sort and view
+  const clearFilters = () => {
+    const next = new URLSearchParams(params);
+    filters.forEach((f) => next.delete(f.key));
+    next.delete("price");
     onApply(next);
   };
 
@@ -34,12 +40,15 @@ export default function FilterSidebar({ params, onApply }) {
     <aside className="filters">
       <header>
         <h2><Funnel size={17} /> Filter By</h2>
-        <button className="link" onClick={() => { onApply(new URLSearchParams()); }}>Clear All</button>
+        <button className="link" onClick={clearFilters}>Clear All</button>
       </header>
 
-      <h3>Category</h3>
-      {CATEGORIES.slice(0, showAll ? undefined : 6).map((c) => option("category", c.slug, c.name))}
-      <button className="link" onClick={() => setShowAll(!showAll)}>{showAll ? "− Show Less" : "+ Show More"}</button>
+      {filters.map((f) => (
+        <div key={f.key}>
+          <h3>{f.label}</h3>
+          {f.options.map((o) => option(f.key, o, o))}
+        </div>
+      ))}
 
       <h3>Price</h3>
       {PRICES.map(([value, label]) => option("price", value, label, "radio"))}

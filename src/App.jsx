@@ -10,6 +10,9 @@ import Checkout from "./pages/Checkout.jsx";
 import Login from "./pages/Login.jsx";
 import Signup from "./pages/Signup.jsx";
 import Shop from "./pages/Shop.jsx";
+import Footer from "./components/Footer.jsx"; // adjust the path
+
+<Footer />
 
 const PAGES = ["wishlist", "cart", "profile", "checkout", "login", "signup", "shop"];
 
@@ -159,6 +162,7 @@ export default function App() {
       )}
 
       {pages[route.page]}
+       
     </>
   );
 }

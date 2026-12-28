@@ -12,7 +12,7 @@ export default function Discover({ colour, onColour, onSelect }) {
       <div className="discover">
         <section>
           <h2 className="heading">Pick Your Palette</h2>
-          <p>Find stationery in your favourite colours</p>
+          
           <div className="swatches">
             {palette.map(({ id, hex }) => (
               <button key={id} style={{ background: hex }} aria-label={id}
