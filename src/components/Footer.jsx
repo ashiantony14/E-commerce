@@ -33,7 +33,7 @@ export default function Footer() {
         <span>© {new Date().getFullYear()} {STORE_NAME}</span>
         <span>
           <a href="/privacy">Privacy</a>
-          <a href="/terms">Terms</a>
+          <a href="/terms">Terms & Conditions</a>
         </span>
       </div>
     </footer>

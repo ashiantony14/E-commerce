@@ -89,3 +89,21 @@
   text-decoration: none;
   cursor: pointer;
 }
+@media (max-width: 760px) {
+  .wishlist { padding: 16px 12px 32px; }
+  .wishlist__header h2 { font-size: 1.15rem; }
+  .wishlist__move { font-size: 0.85rem; }
+
+  /* two cards per row */
+  .wishlist__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+
+  .wish-card { min-width: 0; padding: 6px 6px 8px; }
+  .wish-card__media img { display: block; }
+
+  .wish-card__heart { top: 6px; right: 6px; width: 28px; height: 28px; }
+  .wish-card__heart svg { width: 14px; height: 14px; }
+
+  .wish-card h3 { margin: 8px 2px 4px; font-size: 0.85rem; line-height: 1.3; }
+  .wish-card__price { margin: 0 2px 8px; font-size: 0.85rem; }
+  .wish-card__button { padding: 8px 4px; font-size: 0.8rem; }
+}

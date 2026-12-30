@@ -12,7 +12,7 @@ import Signup from "./pages/Signup.jsx";
 import Shop from "./pages/Shop.jsx";
 import Footer from "./components/Footer.jsx"; // adjust the path
 
-<Footer />
+
 
 const PAGES = ["wishlist", "cart", "profile", "checkout", "login", "signup", "shop"];
 
@@ -104,7 +104,16 @@ export default function App() {
     {...shared}
   />
 ),
-    product: <ProductPage id={route.id} {...shared} />,
+    product: (
+  <ProductPage
+    key={route.id}
+    id={route.id}
+    {...shared}
+    onOpenProduct={(id) => {
+      window.location.hash = `#/product/${id}`;
+    }}
+  />
+),
     wishlist: <Wishlist {...shared} />,
     shop: <Shop {...shared} />,
     cart: <Cart {...shared} qty={qty} onQty={onQty} />,
@@ -162,7 +171,7 @@ export default function App() {
       )}
 
       {pages[route.page]}
-       
+       <Footer />
     </>
   );
 }

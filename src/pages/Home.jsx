@@ -6,7 +6,7 @@ import ProductCard from "../components/ProductCard.jsx";
 import Community from "../components/Community.jsx";
 import { products } from "../data/products.js";
 import "./Home.css";
-import Footer from "../components/Footer.jsx"; 
+
 
 export default function Home({
   active, onFilter, cart, onToggleCart,
@@ -69,7 +69,7 @@ export default function Home({
         </section>
 
         <Community />
-        <Footer />
+        
       </div>
     </div>
   );

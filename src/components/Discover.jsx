@@ -10,17 +10,7 @@ export default function Discover({ colour, onColour, onSelect }) {
   return (
     <>
       <div className="discover">
-        <section>
-          <h2 className="heading">Pick Your Palette</h2>
-          
-          <div className="swatches">
-            {palette.map(({ id, hex }) => (
-              <button key={id} style={{ background: hex }} aria-label={id}
-                aria-pressed={colour === id}
-                onClick={() => onColour(colour === id ? null : id)} />
-            ))}
-          </div>
-        </section>
+        
         <section>
           <h2 className="heading">Shop by Mood</h2>
           <div className="moods">

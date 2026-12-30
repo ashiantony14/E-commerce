@@ -3,6 +3,7 @@ import { Search, Heart, ShoppingCart, User } from "lucide-react";
 import { products } from "../data/products.js";
 import "./Navbar.css";
 import "./SearchBar.css"; // styles for the suggestion list
+import SideMenu from "./Sidemenu.jsx";
 
 const links = [
   { to: "#/", label: "Home" },
@@ -32,14 +33,16 @@ export default function Navbar({ search = "", onSearch, wishlistCount = 0, cartC
       </p>
 
       <div className="navbar">
+        <div className="brandStack">
         <a href="#/" className="navbar-logo">Scriblo</a>
-
+          <SideMenu>
         <nav className="navbar-links" aria-label="Main">
           {links.map(({ to, label }) => (
             <a key={to} href={to}>{label}</a>
           ))}
         </nav>
-
+</SideMenu>
+</div>
         <form
           className="navbar-search"
           role="search"

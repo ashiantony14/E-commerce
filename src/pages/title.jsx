@@ -14,9 +14,9 @@ const WRITE =
 const UNDER =
   "M428 692L500 662 580 635 660 615 730 607 800 605 880 610 980 627 1070 645 1150 653 1220 645 1285 625 1320 605 1330 588 1312 583 1297 596 1300 620 1325 632 1355 626 1371 610";
 const TIP = { x: 1371, y: 610 }; // pen nib
-const WRITE_TIME = 5.5; // seconds, was 3.2
-const JUMP_TIME = 0.6; // was 0.4
-const LINE_TIME = 1.8; // was 1.1
+const WRITE_TIME = 3.2; // seconds, was 3.2
+const JUMP_TIME = 0.4; // was 0.4
+const LINE_TIME = 1.1; // was 1.1
 const LINE_START = WRITE_TIME + JUMP_TIME;
 const END = LINE_START + LINE_TIME;
 

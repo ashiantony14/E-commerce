@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { products } from "../data/products.js";
 import "./ProductPage.css";
+import ProductCard from "../components/ProductCard.jsx";
 
 const ICONS = {
   truck: "M2 6h11v10H2zM13 10h4l4 3v3h-8M6 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM17 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4z",
@@ -53,7 +54,6 @@ export default function ProductPage({ id, cart, onToggleCart, wishlist, onToggle
   const tabs = [
     ["description", "Description"],
     ["reviews", reviews ? `Reviews (${reviews})` : "Reviews"],
-    ["related", "Related Products"],
   ];
 
   return (
@@ -108,8 +108,6 @@ export default function ProductPage({ id, cart, onToggleCart, wishlist, onToggle
             )}
           </p>
 
-          {description && <p className="product__text">{description}</p>}
-
           {colors.length > 0 && (
             <div>
               <p className="product__label">Colours:</p>
@@ -157,56 +155,66 @@ export default function ProductPage({ id, cart, onToggleCart, wishlist, onToggle
               {wished ? "Wishlisted" : "Add to Wishlist"}
             </button>
           </div>
-        </div>
-      </div>
 
-      <ul className="product__perks">
-        {PERKS.map((p) => (
-          <li key={p.title}>
-            <Icon name={p.icon} />
-            <div>
-              <strong>{p.title}</strong>
-              <span>{p.text}</span>
-            </div>
-          </li>
-        ))}
-      </ul>
-
-      <div className="product__tabs">
-        {tabs.map(([key, label]) => (
-          <button key={key} type="button" aria-pressed={tab === key} onClick={() => setTab(key)}>
-            {label}
-          </button>
-        ))}
-      </div>
-
-      <div className="product__panel">
-        {tab === "description" && (
-          <>
-            <p>{description}</p>
-            {features.length > 0 && (
-              <ul>
-                {features.map((f) => (
-                  <li key={f}>{f}</li>
-                ))}
-              </ul>
-            )}
-          </>
-        )}
-        {tab === "reviews" && (
-          <p>{rating ? `Rated ${rating} out of 5.` : "No reviews yet."}</p>
-        )}
-        {tab === "related" && (
-          <div className="product__related">
-            {related.map((p) => (
-              <figure key={p.id}>
-                <img src={p.image} alt="" />
-                <figcaption>{p.name} · ₹{p.price}</figcaption>
-              </figure>
+          {/* Description and Reviews, under the product details */}
+          <div className="product__tabs">
+            {tabs.map(([key, label]) => (
+              <button key={key} type="button" aria-pressed={tab === key} onClick={() => setTab(key)}>
+                {label}
+              </button>
             ))}
           </div>
-        )}
+
+          <div className="product__panel">
+            {tab === "description" && (
+              <>
+                <p>{description || "No description yet."}</p>
+                {features.length > 0 && (
+                  <ul>
+                    {features.map((f) => (
+                      <li key={f}>{f}</li>
+                    ))}
+                  </ul>
+                )}
+              </>
+            )}
+            {tab === "reviews" && (
+              <p>{rating ? `Rated ${rating} out of 5.` : "No reviews yet."}</p>
+            )}
+          </div>
+        </div>
+
+        <ul className="product__perks">
+          {PERKS.map((p) => (
+            <li key={p.title}>
+              <Icon name={p.icon} />
+              <div>
+                <strong>{p.title}</strong>
+                <span>{p.text}</span>
+              </div>
+            </li>
+          ))}
+        </ul>
       </div>
+
+      {/* Only related products at the bottom */}
+      {related.length > 0 && (
+        <div className="product__bottom">
+          <h2>Related Products</h2>
+          <div className="product__related">
+            {related.map((p) => (
+              <ProductCard
+                key={p.id}
+                product={p}
+                cart={cart}
+                onToggleCart={onToggleCart}
+                wishlist={wishlist}
+                onToggleWishlist={onToggleWishlist}
+              />
+            ))}
+          </div>
+        </div>
+      )}
     </section>
   );
 }
